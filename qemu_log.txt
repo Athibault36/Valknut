@@ -1,0 +1,139 @@
+==> Ensuring sandbox image (valknut-forge-sandbox)
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 565B done
+#1 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 DONE 0.2s
+
+#3 docker-image://docker.io/docker/dockerfile:1@sha256:ecfaec9ed6d810b56388c508f4121597bfbba70d41a6dfeee4d8cad5f295fc32
+#3 resolve docker.io/docker/dockerfile:1@sha256:ecfaec9ed6d810b56388c508f4121597bfbba70d41a6dfeee4d8cad5f295fc32 0.0s done
+#3 CACHED
+
+#4 [internal] load metadata for docker.io/library/rust:1.83-bookworm
+#4 DONE 0.1s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.1s
+
+#6 [1/4] FROM docker.io/library/rust:1.83-bookworm@sha256:a45bf1f5d9af0a23b26703b3500d70af1abff7f984a7abef5a104b42c02a292b
+#6 resolve docker.io/library/rust:1.83-bookworm@sha256:a45bf1f5d9af0a23b26703b3500d70af1abff7f984a7abef5a104b42c02a292b 0.0s done
+#6 DONE 0.0s
+
+#7 [2/4] RUN apt-get update && apt-get install -y --no-install-recommends     cmake ninja-build clang lld gdb qemu-system-x86     xorriso mtools gdisk     python3 python3-pip git make     && rm -rf /var/lib/apt/lists/*
+#7 CACHED
+
+#8 [3/4] RUN rustup target add x86_64-unknown-none
+#8 CACHED
+
+#9 [4/4] WORKDIR /workspace
+#9 CACHED
+
+#10 exporting to image
+#10 exporting layers done
+#10 exporting manifest sha256:df55f542e60183ee94e9df85e39dad565657b3693566914f21702213be0b94dd done
+#10 exporting config sha256:4212671b1dd478d5f796645b6dbed567208f7c0103fd1662b6945341883d6e39 done
+#10 exporting attestation manifest sha256:a928459710da1bf0716a6ee0aeecabea9e2c4ff810081d33741ee53cb85d4137
+#10 exporting attestation manifest sha256:a928459710da1bf0716a6ee0aeecabea9e2c4ff810081d33741ee53cb85d4137 0.1s done
+#10 exporting manifest list sha256:8fbec9aba6637fdc372cceed51e4d77ab2a5a7d412eb13fa95f43968eab60239 0.0s done
+#10 naming to docker.io/library/valknut-forge-sandbox:latest done
+#10 unpacking to docker.io/library/valknut-forge-sandbox:latest done
+#10 DONE 0.2s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/syydlvjlbe4kih83tipalyt5n
+==> Running qemu-boot.sh in sandbox
+==> Building freestanding kernel
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded bitflags v2.13.1
+  Downloaded limine v0.5.0
+   Compiling valknut-kernel v0.1.0 (/workspace/os/kernel)
+error[E0433]: failed to resolve: could not find `sio` in `core`
+  --> src/log.rs:43:40
+   |
+43 |             let _ = core::write!(core::sio::stdout(), "{}", core::str::from_utf8(&buf[..end]).unwrap_or(""));
+   |                                        ^^^ could not find `sio` in `core`
+
+error[E0433]: failed to resolve: could not find `sio` in `core`
+  --> src/log.rs:44:40
+   |
+44 |             let _ = core::write!(core::sio::stdout(), "\r\n");
+   |                                        ^^^ could not find `sio` in `core`
+
+error[E0433]: failed to resolve: could not find `sio` in `core`
+  --> src/log.rs:62:32
+   |
+62 |     let _ = core::write!(core::sio::stdout(), "log: init\r\n");
+   |                                ^^^ could not find `sio` in `core`
+
+error[E0433]: failed to resolve: use of undeclared crate or module `valknut_kernel`
+   --> src/shell.rs:272:21
+    |
+272 |                     valknut_kernel::log::log_show();
+    |                     ^^^^^^^^^^^^^^ use of undeclared crate or module `valknut_kernel`
+    |
+help: consider importing this module
+    |
+3   + use crate::log;
+    |
+help: if you import `log`, refer to it directly
+    |
+272 -                     valknut_kernel::log::log_show();
+272 +                     log::log_show();
+    |
+
+error[E0433]: failed to resolve: use of undeclared crate or module `valknut_kernel`
+   --> src/shell.rs:276:21
+    |
+276 |                     valknut_kernel::log::log_clear();
+    |                     ^^^^^^^^^^^^^^ use of undeclared crate or module `valknut_kernel`
+    |
+help: consider importing this module
+    |
+3   + use crate::log;
+    |
+help: if you import `log`, refer to it directly
+    |
+276 -                     valknut_kernel::log::log_clear();
+276 +                     log::log_clear();
+    |
+
+warning: unused import: `core::fmt::Write`
+ --> src/log.rs:4:5
+  |
+4 | use core::fmt::Write;
+  |     ^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` on by default
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+  --> src/log.rs:18:16
+   |
+18 |     let slot = LOG_HEAD % LOG_CAPACITY;
+   |                ^^^^^^^^ use of mutable static
+   |
+   = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+  --> src/log.rs:22:5
+   |
+22 |     LOG_HEAD = LOG_HEAD.wrapping_add(1);
+   |     ^^^^^^^^ use of mutable static
+   |
+   = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+  --> src/log.rs:22:16
+   |
+22 |     LOG_HEAD = LOG_HEAD.wrapping_add(1);
+   |                ^^^^^^^^ use of mutable static
+   |
+   = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+Some errors have detailed explanations: E0133, E0433.
+For more information about an error, try `rustc --explain E0133`.
+warning: `valknut-kernel` (lib) generated 1 warning
+error: could not compile `valknut-kernel` (lib) due to 8 previous errors; 1 warning emitted

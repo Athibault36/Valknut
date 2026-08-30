@@ -1,0 +1,15 @@
+---
+description: Valknut monorepo hard constraints — Forge vs OS, budget, brand
+alwaysApply: true
+---
+
+# Valknut rules
+
+- Two products: **Forge** (`forge/`) builds **OS** (`os/`). Do not put NIM/Hermes/Docker inside the OS kernel.
+- OS kernel is **custom Rust** (Limine). **No Linux kernel** as Valknut OS.
+- Budget ~**$200**: OSS first; Ultra/NIM sparingly; no DGX purchase required.
+- **Mojo > C++** for new Forge/userland systems code; **never Mojo in `os/kernel`** (Rust only). C++ only when ABI/deps force it.
+- Prefer **Nemotron-3.5 Lightning** (`NIM_MODEL_DESIGN`) for design from here out; Ultra only for rare sticky reviews. Call via `forge/tools/nim-design.ps1`.
+- UI brand: Valknut knot + northern slate/steel/ember (`docs/brand/IDENTITY.md`). No purple AI defaults.
+- Before implementing: read `docs/roadmap/CURRENT.md` and advance only that milestone unless asked otherwise.
+- After implementing: update `CURRENT.md` checkboxes when a milestone step completes.

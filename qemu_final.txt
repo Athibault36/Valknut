@@ -1,0 +1,375 @@
+==> Ensuring sandbox image (valknut-forge-sandbox)
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 565B done
+#1 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 DONE 0.4s
+
+#3 docker-image://docker.io/docker/dockerfile:1@sha256:ecfaec9ed6d810b56388c508f4121597bfbba70d41a6dfeee4d8cad5f295fc32
+#3 resolve docker.io/docker/dockerfile:1@sha256:ecfaec9ed6d810b56388c508f4121597bfbba70d41a6dfeee4d8cad5f295fc32 0.0s done
+#3 CACHED
+
+#4 [internal] load metadata for docker.io/library/rust:1.83-bookworm
+#4 DONE 0.3s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [1/4] FROM docker.io/library/rust:1.83-bookworm@sha256:a45bf1f5d9af0a23b26703b3500d70af1abff7f984a7abef5a104b42c02a292b
+#6 resolve docker.io/library/rust:1.83-bookworm@sha256:a45bf1f5d9af0a23b26703b3500d70af1abff7f984a7abef5a104b42c02a292b 0.0s done
+#6 DONE 0.0s
+
+#7 [2/4] RUN apt-get update && apt-get install -y --no-install-recommends     cmake ninja-build clang lld gdb qemu-system-x86     xorriso mtools gdisk     python3 python3-pip git make     && rm -rf /var/lib/apt/lists/*
+#7 CACHED
+
+#8 [3/4] RUN rustup target add x86_64-unknown-none
+#8 CACHED
+
+#9 [4/4] WORKDIR /workspace
+#9 CACHED
+
+#10 exporting to image
+#10 exporting layers
+#10 exporting layers done
+#10 exporting manifest sha256:df55f542e60183ee94e9df85e39dad565657b3693566914f21702213be0b94dd done
+#10 exporting config sha256:4212671b1dd478d5f796645b6dbed567208f7c0103fd1662b6945341883d6e39 done
+#10 exporting attestation manifest sha256:eb6886d9533c3d686e8b88ba471431fd600756052373913dab44a28a6a8cf6db 0.1s done
+#10 exporting manifest list sha256:4b34c44fbf6515b49c826094604d495112ea71dc5c8725579fef1bdb23f84e6c 0.0s done
+#10 naming to docker.io/library/valknut-forge-sandbox:latest
+#10 naming to docker.io/library/valknut-forge-sandbox:latest done
+#10 unpacking to docker.io/library/valknut-forge-sandbox:latest done
+#10 DONE 0.1s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/krzj08nl68iadpm3j5c5u338y
+==> Running qemu-boot.sh in sandbox
+==> Building freestanding kernel
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded limine v0.5.0
+  Downloaded bitflags v2.13.1
+   Compiling valknut-kernel v0.1.0 (/workspace/os/kernel)
+error: expected item, found `import`
+   --> src/lib.rs:177:1
+    |
+177 | import core::mem::MaybeUninit;
+    | ^^^^^^
+    |
+help: items are imported using the `use` keyword
+    |
+177 | use core::mem::MaybeUninit;
+    | ~~~
+
+error: expected `;`, found `Err`
+   --> src/lib.rs:618:35
+    |
+618 |     shell_exec_builtin(path, args)
+    |                                   ^ help: add `;` here
+619 |     
+620 |     Err("exec not found")
+    |     --- unexpected token
+
+error: expected one of `(`, `[`, or `{`, found `,`
+   --> src/lib.rs:666:47
+    |
+666 |             let _ = writeln!(shell::shell_out!, "/");
+    |                                               ^ expected one of `(`, `[`, or `{`
+   --> /rustc/90b35a6239c3d8bdabc530a6a0816f7ff89a0aaf/library/core/src/macros/mod.rs:684:6
+    |
+    = note: while parsing argument for this `expr` macro fragment
+
+error[E0432]: unresolved import `valknut_kernel`
+ --> src/shell.rs:5:5
+  |
+5 | use valknut_kernel::exec;
+  |     ^^^^^^^^^^^^^^ use of undeclared crate or module `valknut_kernel`
+
+error[E0432]: unresolved import `valknut_kernel`
+ --> src/shell.rs:6:5
+  |
+6 | use valknut_kernel::load_elf;
+  |     ^^^^^^^^^^^^^^ use of undeclared crate or module `valknut_kernel`
+
+error[E0432]: unresolved import `valknut_kernel`
+ --> src/shell.rs:7:5
+  |
+7 | use valknut_kernel::load_pe;
+  |     ^^^^^^^^^^^^^^ use of undeclared crate or module `valknut_kernel`
+
+error: cannot find macro `vec` in this scope
+   --> src/shell.rs:283:17
+    |
+283 |                 vec![prog]
+    |                 ^^^
+
+error[E0433]: failed to resolve: use of undeclared crate or module `valknut_kernel`
+   --> src/lib.rs:695:13
+    |
+695 |             valknut_kernel::log::log_show();
+    |             ^^^^^^^^^^^^^^ use of undeclared crate or module `valknut_kernel`
+
+error[E0433]: failed to resolve: use of undeclared crate or module `valknut_kernel`
+   --> src/lib.rs:699:13
+    |
+699 |             valknut_kernel::log::log_clear();
+    |             ^^^^^^^^^^^^^^ use of undeclared crate or module `valknut_kernel`
+
+error[E0106]: missing lifetime specifier
+   --> src/lib.rs:707:34
+    |
+707 | pub fn shell_out() -> core::fmt::Formatter {
+    |                                  ^^^^^^^^^ expected named lifetime parameter
+    |
+    = help: this function's return type contains a borrowed value, but there is no value for it to be borrowed from
+help: consider using the `'static` lifetime, but this is uncommon unless you're returning a borrowed value from a `const` or a `static`, or if you will only have owned values
+    |
+707 | pub fn shell_out() -> core::fmt::Formatter<'static> {
+    |                                           +++++++++
+
+error[E0412]: cannot find type `Vec` in this scope
+   --> src/shell.rs:273:23
+    |
+273 |             let args: Vec<&str> = if prog.contains(' ') {
+    |                       ^^^ not found in this scope
+
+error[E0412]: cannot find type `Vec` in this scope
+   --> src/shell.rs:275:27
+    |
+275 |                 let args: Vec<&str> = args_str.split_whitespace().collect();
+    |                           ^^^ not found in this scope
+
+error[E0433]: failed to resolve: use of undeclared crate or module `valknut_kernel`
+   --> src/shell.rs:299:21
+    |
+299 |                     valknut_kernel::log::log_show();
+    |                     ^^^^^^^^^^^^^^ use of undeclared crate or module `valknut_kernel`
+    |
+help: consider importing this module
+    |
+3   + use crate::log;
+    |
+help: if you import `log`, refer to it directly
+    |
+299 -                     valknut_kernel::log::log_show();
+299 +                     log::log_show();
+    |
+
+error[E0433]: failed to resolve: use of undeclared crate or module `valknut_kernel`
+   --> src/shell.rs:303:21
+    |
+303 |                     valknut_kernel::log::log_clear();
+    |                     ^^^^^^^^^^^^^^ use of undeclared crate or module `valknut_kernel`
+    |
+help: consider importing this module
+    |
+3   + use crate::log;
+    |
+help: if you import `log`, refer to it directly
+    |
+303 -                     valknut_kernel::log::log_clear();
+303 +                     log::log_clear();
+    |
+
+error[E0412]: cannot find type `IMAGE_OPTIONAL_HEADER` in this scope
+   --> src/lib.rs:336:22
+    |
+336 |     optional_header: IMAGE_OPTIONAL_HEADER,
+    |                      ^^^^^^^^^^^^^^^^^^^^^ help: a struct with a similar name exists: `IMAGE_FILE_HEADER`
+...
+340 | struct IMAGE_FILE_HEADER {
+    | ------------------------ similarly named struct `IMAGE_FILE_HEADER` defined here
+
+error[E0412]: cannot find type `Vec` in this scope
+   --> src/lib.rs:624:39
+    |
+624 | fn fs_read_file(path: &str) -> Result<Vec<u8>, &'static str> {
+    |                                       ^^^ not found in this scope
+
+error[E0425]: cannot find function `shell_out` in module `shell`
+   --> src/lib.rs:649:37
+    |
+649 |             let _ = writeln!(shell::shell_out(), "valknut os r0");
+    |                                     ^^^^^^^^^ not found in `shell`
+
+error[E0425]: cannot find function `shell_out` in module `shell`
+   --> src/lib.rs:650:37
+    |
+650 | ...   let _ = writeln!(shell::shell_out(), "available: help ls cat uname date uptime cap sysinfo clear mem pci ticks apic cr4 cr0 efer gd...
+    |                               ^^^^^^^^^ not found in `shell`
+
+error[E0425]: cannot find function `shell_out` in module `shell`
+   --> src/lib.rs:654:37
+    |
+654 |             let _ = writeln!(shell::shell_out(), "shell: exit_ok");
+    |                                     ^^^^^^^^^ not found in `shell`
+
+error[E0425]: cannot find function `shell_out` in module `shell`
+   --> src/lib.rs:660:41
+    |
+660 |                 let _ = writeln!(shell::shell_out(), "shell: cd_ok");
+    |                                         ^^^^^^^^^ not found in `shell`
+
+error[E0425]: cannot find function `shell_out` in module `shell`
+   --> src/lib.rs:665:37
+    |
+665 |             let _ = writeln!(shell::shell_out(), "shell: pwd");
+    |                                     ^^^^^^^^^ not found in `shell`
+
+error[E0425]: cannot find function `shell_out` in module `shell`
+   --> src/lib.rs:670:37
+    |
+670 |             let _ = writeln!(shell::shell_out(), "shell: which");
+    |                                     ^^^^^^^^^ not found in `shell`
+
+error[E0425]: cannot find function `shell_out` in module `shell`
+   --> src/lib.rs:678:41
+    |
+678 |                 let _ = writeln!(shell::shell_out(), "shell: mkdir");
+    |                                         ^^^^^^^^^ not found in `shell`
+
+error[E0425]: cannot find function `shell_out` in module `shell`
+   --> src/lib.rs:684:41
+    |
+684 |                 let _ = writeln!(shell::shell_out(), "shell: echo {}", args[0]);
+    |                                         ^^^^^^^^^ not found in `shell`
+
+error[E0425]: cannot find function `shell_out` in module `shell`
+   --> src/lib.rs:690:41
+    |
+690 |                 let _ = writeln!(shell::shell_out(), "shell: rm {}", args[0]);
+    |                                         ^^^^^^^^^ not found in `shell`
+
+error[E0423]: expected value, found struct `core::fmt::Formatter`
+   --> src/lib.rs:710:5
+    |
+710 |     core::fmt::Formatter
+    |     ^^^^^^^^^^^^^^^^^^^^
+   --> /rustc/90b35a6239c3d8bdabc530a6a0816f7ff89a0aaf/library/core/src/fmt/mod.rs:262:1
+    |
+    = note: `core::fmt::Formatter` defined here
+
+warning: unused import: `core::mem::MaybeUninit`
+   --> src/lib.rs:177:8
+    |
+177 | import core::mem::MaybeUninit;
+    |        ^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(unused_imports)]` on by default
+
+warning: type `IMAGE_FILE_HEADER` should have an upper camel case name
+   --> src/lib.rs:340:8
+    |
+340 | struct IMAGE_FILE_HEADER {
+    |        ^^^^^^^^^^^^^^^^^ help: convert the identifier to upper camel case: `ImageFileHeader`
+    |
+    = note: `#[warn(non_camel_case_types)]` on by default
+
+warning: unused doc comment
+   --> src/lib.rs:525:9
+    |
+525 |         /// Program headers count
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^
+526 |         ph_num: header.e_phnum,
+    |         ---------------------- rustdoc does not generate documentation for expression fields
+    |
+    = help: use `//` for a plain comment
+    = note: `#[warn(unused_doc_comments)]` on by default
+
+warning: unused doc comment
+   --> src/lib.rs:527:9
+    |
+527 |         /// Section headers count
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^
+528 |         sh_num: header.e_shnum,
+    |         ---------------------- rustdoc does not generate documentation for expression fields
+    |
+    = help: use `//` for a plain comment
+
+warning: unused doc comment
+   --> src/lib.rs:529:9
+    |
+529 |         /// Is 64-bit
+    |         ^^^^^^^^^^^^^
+530 |         is_64,
+    |         ----- rustdoc does not generate documentation for expression fields
+    |
+    = help: use `//` for a plain comment
+
+error[E0124]: field `e_crlc` is already declared
+   --> src/lib.rs:296:5
+    |
+294 |     e_crlc: u32,
+    |     ----------- `e_crlc` first declared here
+295 |     /// Number of relocation entries
+296 |     e_crlc: u32,
+    |     ^^^^^^^^^^^ field already declared
+
+warning: unused import: `core::fmt::Write`
+ --> src/lib.rs:6:5
+  |
+6 | use core::fmt::Write;
+  |     ^^^^^^^^^^^^^^^^
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+  --> src/log.rs:24:5
+   |
+24 |     LOG_HEAD = LOG_HEAD.wrapping_add(1);
+   |     ^^^^^^^^ use of mutable static
+   |
+   = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+  --> src/log.rs:24:16
+   |
+24 |     LOG_HEAD = LOG_HEAD.wrapping_add(1);
+   |                ^^^^^^^^ use of mutable static
+   |
+   = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+warning: unused variable: `s`
+  --> src/log.rs:47:17
+   |
+47 |             let s = core::str::from_utf8(&buf[..end]).unwrap_or("");
+   |                 ^ help: if this is intentional, prefix it with an underscore: `_s`
+   |
+   = note: `#[warn(unused_variables)]` on by default
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+  --> src/log.rs:39:20
+   |
+39 |         let buf = &LOG_BUF[slot * LINE_MAX .. (slot + 1) * LINE_MAX];
+   |                    ^^^^^^^ use of mutable static
+   |
+   = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+warning: unused variable: `elf`
+   --> src/lib.rs:631:16
+    |
+631 | fn execute_elf(elf: ElfLoadResult, buf: &[u8]) -> Result<i32, &'static str> {
+    |                ^^^ help: if this is intentional, prefix it with an underscore: `_elf`
+
+warning: unused variable: `buf`
+   --> src/lib.rs:631:36
+    |
+631 | fn execute_elf(elf: ElfLoadResult, buf: &[u8]) -> Result<i32, &'static str> {
+    |                                    ^^^ help: if this is intentional, prefix it with an underscore: `_buf`
+
+warning: unused variable: `pe`
+   --> src/lib.rs:638:15
+    |
+638 | fn execute_pe(pe: PeLoadResult, buf: &[u8]) -> Result<i32, &'static str> {
+    |               ^^ help: if this is intentional, prefix it with an underscore: `_pe`
+
+warning: unused variable: `buf`
+   --> src/lib.rs:638:33
+    |
+638 | fn execute_pe(pe: PeLoadResult, buf: &[u8]) -> Result<i32, &'static str> {
+    |                                 ^^^ help: if this is intentional, prefix it with an underscore: `_buf`
+
+Some errors have detailed explanations: E0106, E0124, E0133, E0412, E0423, E0425, E0432, E0433.
+For more information about an error, try `rustc --explain E0106`.
+warning: `valknut-kernel` (lib) generated 11 warnings
+error: could not compile `valknut-kernel` (lib) due to 30 previous errors; 11 warnings emitted

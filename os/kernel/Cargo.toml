@@ -1,0 +1,28 @@
+[package]
+name = "valknut-kernel"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Valknut custom microkernel (host stub + Limine freestanding)"
+build = "build.rs"
+default-run = "valknut-kernel-stub"
+
+[features]
+default = []
+boot = ["dep:limine"]
+
+[dependencies]
+limine = { version = "0.5", optional = true }
+
+[lib]
+name = "valknut_kernel"
+path = "src/lib.rs"
+
+[[bin]]
+name = "valknut-kernel-stub"
+path = "src/main.rs"
+
+[[bin]]
+name = "valknut-kernel"
+path = "src/kmain.rs"
+required-features = ["boot"]

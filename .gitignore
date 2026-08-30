@@ -1,0 +1,43 @@
+# Secrets
+.env
+forge/.env
+forge/out/
+**/.env.local
+
+# Rust / Cargo
+**/target/
+**/*.rs.bk
+
+# CMake / Ninja
+**/build/
+**/cmake-build-*/
+**/CMakeCache.txt
+**/CMakeFiles/
+**/compile_commands.json
+
+# ISO / QEMU / Limine fetch
+**/*.iso
+**/*.img
+**/qemu-*.log
+**/OVMF*.fd
+os/boot/build/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+
+# Python
+**/__pycache__/
+**/.venv/
+**/venv/
+
+# Docker / sandbox leftovers
+forge/sandbox/.cache/
+*.tar
+
+# Node (if any tooling)
+**/node_modules/

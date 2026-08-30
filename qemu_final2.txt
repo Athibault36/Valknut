@@ -1,0 +1,122 @@
+==> Ensuring sandbox image (valknut-forge-sandbox)
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 565B done
+#1 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 DONE 0.4s
+
+#3 docker-image://docker.io/docker/dockerfile:1@sha256:ecfaec9ed6d810b56388c508f4121597bfbba70d41a6dfeee4d8cad5f295fc32
+#3 resolve docker.io/docker/dockerfile:1@sha256:ecfaec9ed6d810b56388c508f4121597bfbba70d41a6dfeee4d8cad5f295fc32 0.0s done
+#3 CACHED
+
+#4 [internal] load metadata for docker.io/library/rust:1.83-bookworm
+#4 DONE 0.2s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [1/4] FROM docker.io/library/rust:1.83-bookworm@sha256:a45bf1f5d9af0a23b26703b3500d70af1abff7f984a7abef5a104b42c02a292b
+#6 resolve docker.io/library/rust:1.83-bookworm@sha256:a45bf1f5d9af0a23b26703b3500d70af1abff7f984a7abef5a104b42c02a292b 0.0s done
+#6 DONE 0.0s
+
+#7 [3/4] RUN rustup target add x86_64-unknown-none
+#7 CACHED
+
+#8 [2/4] RUN apt-get update && apt-get install -y --no-install-recommends     cmake ninja-build clang lld gdb qemu-system-x86     xorriso mtools gdisk     python3 python3-pip git make     && rm -rf /var/lib/apt/lists/*
+#8 CACHED
+
+#9 [4/4] WORKDIR /workspace
+#9 CACHED
+
+#10 exporting to image
+#10 exporting layers done
+#10 exporting manifest sha256:df55f542e60183ee94e9df85e39dad565657b3693566914f21702213be0b94dd done
+#10 exporting config sha256:4212671b1dd478d5f796645b6dbed567208f7c0103fd1662b6945341883d6e39 done
+#10 exporting attestation manifest sha256:fe7d51e416aed4a9a164a174805e4bda763f77255feed60ff2845962db1e1f73 0.1s done
+#10 exporting manifest list sha256:ac8512919ad1067b80b8d56223913466031bbbef4c8c8164665eb91b3c248480 0.0s done
+#10 naming to docker.io/library/valknut-forge-sandbox:latest
+#10 naming to docker.io/library/valknut-forge-sandbox:latest done
+#10 unpacking to docker.io/library/valknut-forge-sandbox:latest done
+#10 DONE 0.1s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/p7g7vl1c091unetjw6c3khqgk
+==> Running qemu-boot.sh in sandbox
+==> Building freestanding kernel
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded bitflags v2.13.1
+  Downloaded limine v0.5.0
+   Compiling valknut-kernel v0.1.0 (/workspace/os/kernel)
+error: expected item after attributes
+ --> src/shell.rs:9:1
+  |
+9 | #[inline]
+  | ^^^^^^^^^
+
+error[E0432]: unresolved import `crate::shell::smoke`
+   --> src/lib.rs:126:9
+    |
+126 | pub use crate::shell::smoke;
+    |         ^^^^^^^^^^^^^^^^^^^ no `smoke` in `shell`
+
+error[E0106]: missing lifetime specifier
+   --> src/lib.rs:121:34
+    |
+121 | pub fn shell_out() -> core::fmt::Formatter {
+    |                                  ^^^^^^^^^ expected named lifetime parameter
+    |
+    = help: this function's return type contains a borrowed value, but there is no value for it to be borrowed from
+help: consider using the `'static` lifetime, but this is uncommon unless you're returning a borrowed value from a `const` or a `static`, or if you will only have owned values
+    |
+121 | pub fn shell_out() -> core::fmt::Formatter<'static> {
+    |                                           +++++++++
+
+error[E0423]: expected value, found struct `core::fmt::Formatter`
+   --> src/lib.rs:122:5
+    |
+122 |     core::fmt::Formatter
+    |     ^^^^^^^^^^^^^^^^^^^^
+   --> /rustc/90b35a6239c3d8bdabc530a6a0816f7ff89a0aaf/library/core/src/fmt/mod.rs:262:1
+    |
+    = note: `core::fmt::Formatter` defined here
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+  --> src/log.rs:24:5
+   |
+24 |     LOG_HEAD = LOG_HEAD.wrapping_add(1);
+   |     ^^^^^^^^ use of mutable static
+   |
+   = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+  --> src/log.rs:24:16
+   |
+24 |     LOG_HEAD = LOG_HEAD.wrapping_add(1);
+   |                ^^^^^^^^ use of mutable static
+   |
+   = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+warning: unused variable: `s`
+  --> src/log.rs:47:17
+   |
+47 |             let s = core::str::from_utf8(&buf[..end]).unwrap_or("");
+   |                 ^ help: if this is intentional, prefix it with an underscore: `_s`
+   |
+   = note: `#[warn(unused_variables)]` on by default
+
+error[E0133]: use of mutable static is unsafe and requires unsafe function or block
+  --> src/log.rs:39:20
+   |
+39 |         let buf = &LOG_BUF[slot * LINE_MAX .. (slot + 1) * LINE_MAX];
+   |                    ^^^^^^^ use of mutable static
+   |
+   = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior
+
+Some errors have detailed explanations: E0106, E0133, E0423, E0432.
+For more information about an error, try `rustc --explain E0106`.
+warning: `valknut-kernel` (lib) generated 1 warning
+error: could not compile `valknut-kernel` (lib) due to 7 previous errors; 1 warning emitted

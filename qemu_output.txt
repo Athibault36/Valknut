@@ -1,0 +1,149 @@
+==> Ensuring sandbox image (valknut-forge-sandbox)
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 565B done
+#1 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 DONE 0.3s
+
+#3 docker-image://docker.io/docker/dockerfile:1@sha256:ecfaec9ed6d810b56388c508f4121597bfbba70d41a6dfeee4d8cad5f295fc32
+#3 resolve docker.io/docker/dockerfile:1@sha256:ecfaec9ed6d810b56388c508f4121597bfbba70d41a6dfeee4d8cad5f295fc32 0.0s done
+#3 CACHED
+
+#4 [internal] load metadata for docker.io/library/rust:1.83-bookworm
+#4 DONE 0.2s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [1/4] FROM docker.io/library/rust:1.83-bookworm@sha256:a45bf1f5d9af0a23b26703b3500d70af1abff7f984a7abef5a104b42c02a292b
+#6 resolve docker.io/library/rust:1.83-bookworm@sha256:a45bf1f5d9af0a23b26703b3500d70af1abff7f984a7abef5a104b42c02a292b 0.0s done
+#6 DONE 0.0s
+
+#7 [3/4] RUN rustup target add x86_64-unknown-none
+#7 CACHED
+
+#8 [2/4] RUN apt-get update && apt-get install -y --no-install-recommends     cmake ninja-build clang lld gdb qemu-system-x86     xorriso mtools gdisk     python3 python3-pip git make     && rm -rf /var/lib/apt/lists/*
+#8 CACHED
+
+#9 [4/4] WORKDIR /workspace
+#9 CACHED
+
+#10 exporting to image
+#10 exporting layers done
+#10 exporting manifest sha256:df55f542e60183ee94e9df85e39dad565657b3693566914f21702213be0b94dd done
+#10 exporting config sha256:4212671b1dd478d5f796645b6dbed567208f7c0103fd1662b6945341883d6e39 done
+#10 exporting attestation manifest sha256:d6c70396dfbc5b97ae9724d8992cd689dd755517ef4284e671f743108ea8886d 0.1s done
+#10 exporting manifest list sha256:a3eb71fdf491178b538582f61efebcec4e61052444b7385075ef9f19a86687dc
+#10 exporting manifest list sha256:a3eb71fdf491178b538582f61efebcec4e61052444b7385075ef9f19a86687dc 0.0s done
+#10 naming to docker.io/library/valknut-forge-sandbox:latest done
+#10 unpacking to docker.io/library/valknut-forge-sandbox:latest done
+#10 DONE 0.2s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/egipae0u8kj10n4yhdwh3txig
+==> Running qemu-boot.sh in sandbox
+==> Building freestanding kernel
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded limine v0.5.0
+  Downloaded bitflags v2.13.1
+   Compiling valknut-kernel v0.1.0 (/workspace/os/kernel)
+warning: unreachable pattern
+   --> src/shell.rs:216:9
+    |
+103 |         "cd" => {
+    |         ---- matches all the relevant values
+...
+216 |         "cd" => {
+    |         ^^^^ no value can reach this
+    |
+    = note: `#[warn(unreachable_patterns)]` on by default
+
+warning: unused variable: `buf`
+   --> src/shell.rs:240:21
+    |
+240 |             let mut buf = [0u8; 24];
+    |                     ^^^ help: if this is intentional, prefix it with an underscore: `_buf`
+    |
+    = note: `#[warn(unused_variables)]` on by default
+
+warning: variable `part_count` is assigned to, but never used
+   --> src/shell.rs:259:21
+    |
+259 |             let mut part_count = 0;
+    |                     ^^^^^^^^^^
+    |
+    = note: consider using `_part_count` instead
+
+warning: value assigned to `part_count` is never read
+   --> src/shell.rs:265:21
+    |
+265 |                     part_count = i + 1;
+    |                     ^^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+    = note: `#[warn(unused_assignments)]` on by default
+
+warning: value assigned to `part_count` is never read
+   --> src/shell.rs:269:21
+    |
+269 |                     part_count = i + 1;
+    |                     ^^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+
+warning: unused variable: `other`
+   --> src/shell.rs:291:9
+    |
+291 |         other => {
+    |         ^^^^^ help: if this is intentional, prefix it with an underscore: `_other`
+
+warning: variable does not need to be mutable
+   --> src/shell.rs:240:17
+    |
+240 |             let mut buf = [0u8; 24];
+    |                 ----^^^
+    |                 |
+    |                 help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` on by default
+
+error[E0596]: cannot borrow `*fs` as mutable, as it is behind a `&` reference
+  --> src/shell.rs:94:19
+   |
+94 |             match fs.chdir(name) {
+   |                   ^^ `fs` is a `&` reference, so the data it refers to cannot be borrowed as mutable
+   |
+help: consider changing this to be a mutable reference
+   |
+56 | fn dispatch<W: Write>(out: &mut W, fs: &mut RamFs, line: &str) {
+   |                                         +++
+
+error[E0596]: cannot borrow `*fs` as mutable, as it is behind a `&` reference
+   --> src/shell.rs:105:19
+    |
+105 |             match fs.chdir("/") {
+    |                   ^^ `fs` is a `&` reference, so the data it refers to cannot be borrowed as mutable
+    |
+help: consider changing this to be a mutable reference
+    |
+56  | fn dispatch<W: Write>(out: &mut W, fs: &mut RamFs, line: &str) {
+    |                                         +++
+
+error[E0596]: cannot borrow `*fs` as mutable, as it is behind a `&` reference
+   --> src/shell.rs:218:19
+    |
+218 |             match fs.chdir("/") {
+    |                   ^^ `fs` is a `&` reference, so the data it refers to cannot be borrowed as mutable
+    |
+help: consider changing this to be a mutable reference
+    |
+56  | fn dispatch<W: Write>(out: &mut W, fs: &mut RamFs, line: &str) {
+    |                                         +++
+
+For more information about this error, try `rustc --explain E0596`.
+warning: `valknut-kernel` (lib) generated 7 warnings
+error: could not compile `valknut-kernel` (lib) due to 3 previous errors; 7 warnings emitted

@@ -1,0 +1,13 @@
+{
+  "name": "valknut-forge-mcp-catalog",
+  "version": "0.1.0",
+  "tools": [
+    { "id": "fs", "description": "Repository filesystem read/write" },
+    { "id": "cmake_build", "description": "CMake + Ninja configure and build" },
+    { "id": "cargo_os", "description": "Build os/kernel crates" },
+    { "id": "qemu_boot", "description": "Run QEMU with serial log capture" },
+    { "id": "git", "description": "Git status/diff/commit when requested" },
+    { "id": "nim_design", "description": "Call Nemotron-3.5 Lightning via NIM for design (default)" },
+    { "id": "nim_ultra", "description": "Call Nemotron-3 Ultra via NIM for rare sticky/whole-tree reviews only" }
+  ]
+}
