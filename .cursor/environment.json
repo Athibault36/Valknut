@@ -1,0 +1,10 @@
+{
+  "name": "Valknut",
+  "install": "cargo fetch && cargo build && (cargo install cargo-watch --locked || true)",
+  "terminals": [
+    {
+      "name": "cargo-watch",
+      "command": "cargo watch -x check"
+    }
+  ]
+}
